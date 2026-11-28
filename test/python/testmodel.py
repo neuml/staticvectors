@@ -5,6 +5,7 @@ Model module
 import unittest
 
 from staticvectors import StaticVectors
+from staticvectors.xhash import FNV
 
 
 class TestModel(unittest.TestCase):
@@ -29,3 +30,13 @@ class TestModel(unittest.TestCase):
 
         # Repeat and confirm it's still the same
         self.assertTrue((model1.generate("abc") == model2.generate("abc")).all())
+
+        # Test a token that generated a negative seed with NumPy < 2
+        self.assertEqual(model1.generate("txtai").shape, (100,))
+
+    def testHash(self):
+        """
+        Test FNV-1a hashes are 32-bit
+        """
+
+        self.assertEqual(FNV()(["hello", "txtai"]).tolist(), [1335831723, 367838041])
