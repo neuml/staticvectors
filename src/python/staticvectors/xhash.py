@@ -40,7 +40,7 @@ class FNV:
             for separator in indices:
                 fnv = np.uint32(2166136261)
                 for x in data[index:separator]:
-                    fnv = (fnv ^ x) * 16777619
+                    fnv = (fnv ^ x) * np.uint32(16777619)
 
                 results.append(fnv)
                 index = separator + 1
